@@ -6,7 +6,7 @@ YouTubeチャンネル「えなみん！の旅びより」の旅の思い出か�
 
 ## 音楽室ページ
 
-曲をまとめて見られるページ：[えなみん！の旅びよりの音楽室](index.html)
+曲をまとめて見られるページ：[えなみんの音楽室♬](index.html)
 
 GitHub Pages を有効にすると https://yoshikazuenamin.github.io/TabiUta/ で開けます。
 
