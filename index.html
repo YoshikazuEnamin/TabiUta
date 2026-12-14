@@ -60,7 +60,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
 <aside id="side"></aside>
 <div class="wrap">
 <header>
-  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 1.2</span></h1>
+  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 1.3</span></h1>
   <p>オリジナル曲とBGMのSunoプロンプト集｜行ってよかった！を集めてます</p>
 </header>
 <main id="main"></main>
@@ -576,6 +576,80 @@ const SONGS = [
 
 きれいな富士は ないしょにしとこ
 お椀のふちで 手をふった`}
+  ]},
+ {id:"arigatou", group:"旅ごとの歌", name:"🍃 ありがとうの風", role:"挿入歌（芦ノ湖の海賊船・船尾の景色）", len:"約2分（イントロ約8秒＝曲名テロップ用）", used:"箱根 朝の芦ノ湖と隠れ湯（2026/11/8の旅・12/19公開）",
+  memo:"九頭龍神社でお願いはせず、視聴者さんとのご縁にお礼だけ伝えたことがテーマ。神さまへの感謝→今見てる景色は小さな奇跡→この先もきっと大丈夫、の抽象寄りの歌詞。アップテンポ版（116BPM）で確定。Outroで曲名を回収。",
+  blocks:[
+   {label:"Style欄（ペルソナ：Rさん）", text:`Japanese pop, short song about 2 minutes, calm young female solo vocal, gentle and clear voice, bright acoustic guitar strumming, piano, light drums with soft kick and snare, handclaps, tambourine, airy synth pad, upbeat tempo around 116 BPM, refreshing lake breeze, sparkling sunlight on water, joyful and hopeful, driving forward feeling, 4-bar instrumental intro about 8 seconds before vocals, no instrumental solo, no long outro, clear and airy mix`},
+   {label:"Exclude Styles", text:`male vocals, rap, rock, heavy drums, distorted guitar, chinese, erhu, guzheng, pipa, oriental, EDM drop, muffled, slow ballad`},
+   {label:"歌詞欄（Suno用・ひらがな）", text:`[Intro: 4 bars instrumental, acoustic guitar and piano, gentle lake breeze]
+
+[Verse 1]
+ねがいごとは しなかった
+ありがとうだけ つたえたの
+いっしょに あるいて くれるひとが
+すこしずつ ふえてく ふしぎ
+
+[Pre-Chorus]
+ふりかえれば しろい みち
+ぜんぶ ここへ つづいてた
+
+[Chorus]
+いま みてる この けしきは
+きっと ちいさな きせき
+かさなった ぐうぜんも
+ぜんぶ やさしい みちしるべ
+だいじょうぶ この さきも
+ひかりの ほうへ すすめるよ
+
+[Verse 2]
+くもが ながれても ひは のこる
+まもられてるって しんじられる
+まだ しらない あの けしきも
+わたしを まってる きが するんだ
+
+[Final Chorus]
+いま みてる この けしきを
+いっしょに みてる だれかへ
+とどくかな この ひかり
+ごえんが つないだ おくりもの
+だいじょうぶ この さきも
+ひかりの ほうへ すすんでゆこう
+
+[Outro]
+ありがとうの かぜに のって
+ひかりの ほうへ
+
+[End]`},
+   {label:"歌詞（テロップ用・漢字）", text:`願いごとは しなかった
+ありがとうだけ 伝えたの
+一緒に歩いて くれる人が
+少しずつ 増えてく 不思議
+
+振り返れば 白い道
+ぜんぶここへ 続いてた
+
+いま見てる この景色は
+きっと小さな 奇跡
+重なった 偶然も
+ぜんぶやさしい 道しるべ
+大丈夫 この先も
+光のほうへ 進めるよ
+
+雲が流れても 陽は残る
+守られてるって 信じられる
+まだ知らない あの景色も
+私を待ってる 気がするんだ
+
+いま見てる この景色を
+一緒に見てる 誰かへ
+届くかな この光
+ご縁がつないだ 贈り物
+大丈夫 この先も
+光のほうへ 進んでゆこう
+
+ありがとうの風に乗って
+光のほうへ`}
   ]}
 ];
 
