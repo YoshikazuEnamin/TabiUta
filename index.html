@@ -60,7 +60,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
 <aside id="side"></aside>
 <div class="wrap">
 <header>
-  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 1.3</span></h1>
+  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 1.4</span></h1>
   <p>オリジナル曲とBGMのSunoプロンプト集｜行ってよかった！を集めてます</p>
 </header>
 <main id="main"></main>
@@ -73,7 +73,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
    track に core を書くと、旅BGM化ワード（SUFFIX）が自動で後ろに付く。
    style を書いた場合はそのまま使う。
    ========================================================= */
-const UPDATED = "2026-12-13";
+const UPDATED = "2026-12-14";
 /* =========================================================
    🎤 オリジナル曲（歌）
    新しい曲は SONGS に追加するだけ。blocks に Style・歌詞などを並べる。
@@ -653,26 +653,26 @@ const SONGS = [
   ]}
 ];
 
-const SUFFIX = "travel vlog background music, underscore, instrumental only, no vocals, no lead melody, no chorus, loop-friendly, clear and airy mix";
+const SUFFIX = "travel vlog background music, underscore, instrumental only, no vocals, no chorus, subtle recurring motif instead of a lead melody, dynamic arrangement with clear rises and falls, clear and airy mix";
 
 const EX_BASE = "vocals, pop song, karaoke, chorus, lead synth, muffled, vinyl crackle, chinese, erhu, guzheng, pipa, gong, oriental, shamisen";
 const EX_JP   = "vocals, pop song, karaoke, chorus, lead synth, muffled, chinese, Chinese New Year, Lunar New Year, guzheng, erhu, pipa, dizi, yangqin, gong, oriental, heavy vibrato, shamisen";
 const EX_DARK = "vocals, pop song, karaoke, chorus, lead synth, chinese, erhu, guzheng, pipa, gong, oriental, shamisen, jump scare screams";
 
 const ST_POP = {
-  "1分":"[Intro]\n[Main Section]\n[Outro]\n[End]",
-  "2分":"[Intro]\n[Main Section]\n[Breakdown]\n[Main Section]\n[Outro]\n[End]",
-  "3分":"[Intro]\n[Main Section]\n[Breakdown]\n[Main Section]\n[Variation]\n[Main Section]\n[Outro]\n[End]"
+  "1分":"[Intro: light, few instruments]\n[Main Section: full groove]\n[Break: drums drop out]\n[Main Section: biggest, add hand claps]\n[Outro]\n[End]",
+  "2分":"[Intro: light, few instruments]\n[Main Section]\n[Breakdown: drums drop out, soft and quiet]\n[Build Up]\n[Main Section: bigger and brighter, add hand claps]\n[Outro: back to few instruments]\n[End]",
+  "3分":"[Intro: light, few instruments]\n[Main Section]\n[Variation: a new instrument takes the motif]\n[Breakdown: drums drop out, soft and quiet]\n[Build Up]\n[Main Section: biggest, full energy]\n[Outro: back to few instruments]\n[End]"
 };
 const ST_CALM = {
-  "1分":"[Intro]\n[Ambient Section]\n[Outro]\n[End]",
-  "2分":"[Intro]\n[Ambient Section]\n[Gentle Build]\n[Ambient Section]\n[Outro]\n[End]",
-  "3分":"[Intro]\n[Ambient Section]\n[Gentle Build]\n[Ambient Section]\n[Quiet Section]\n[Gentle Build]\n[Outro]\n[End]"
+  "1分":"[Intro: very sparse]\n[Ambient Section]\n[Gentle Swell: warmer and fuller]\n[Outro: fade to silence]\n[End]",
+  "2分":"[Intro: very sparse]\n[Ambient Section]\n[Gentle Swell: warmer and fuller]\n[Quiet Section: almost silent]\n[Ambient Section: new instrument color]\n[Outro: fade to silence]\n[End]",
+  "3分":"[Intro: very sparse]\n[Ambient Section]\n[Gentle Swell: warmer and fuller]\n[Quiet Section: almost silent]\n[Ambient Section: new instrument color]\n[Gentle Swell: the fullest moment]\n[Outro: fade to silence]\n[End]"
 };
 const ST_BUILD = {
-  "1分":"[Intro]\n[Rising Section]\n[Outro]\n[End]",
-  "2分":"[Intro]\n[Main Section]\n[Gentle Build]\n[Rising to Peak]\n[Outro]\n[End]",
-  "3分":"[Intro]\n[Main Section]\n[Quiet Section]\n[Gentle Build]\n[Rising to Peak]\n[Main Section]\n[Outro]\n[End]"
+  "1分":"[Intro: solo instrument]\n[Rising Section]\n[Peak: full and wide]\n[Outro: soft afterglow]\n[End]",
+  "2分":"[Intro: solo instrument]\n[Main Section]\n[Quiet Section: pull back]\n[Gentle Build]\n[Rising to Peak: full and wide]\n[Outro: soft afterglow]\n[End]",
+  "3分":"[Intro: solo instrument]\n[Main Section]\n[Quiet Section: pull back]\n[Gentle Build]\n[Rising to Peak: full and wide]\n[Drop to Quiet]\n[Final Peak: the biggest moment]\n[Outro: soft afterglow]\n[End]"
 };
 
 const COMMON = {
@@ -686,6 +686,9 @@ const COMMON = {
     "琴を使うときは「Japanese koto in sokyoku style, hirajoshi scale, no pitch bending」と指定（うねらせない）",
     "「New Year」は中国の旧正月に引っ張られるので、Excludeに Chinese New Year / Lunar New Year を入れる",
     "同じカテゴリ内でも、楽器・テンポ・場面を変えて似た曲調にしない",
+    "【抑揚のコツ】構成タグは中身まで書く（例：[Breakdown: drums drop out]）。「音を減らす→戻す」の落差が抑揚になる",
+    "【抑揚のコツ】それでも平坦なときは、Style欄に「big contrast between quiet and full sections」を足す",
+    "【似たり寄ったり対策】同じ動画で続けて使う曲は、テンポを10bpm以上ずらすか、主役の楽器を変える",
     "尺ぴったりにはならないので、長めに出たらDaVinciでフェードアウト、短ければExtendで足す",
     "ファイル名の例：散歩B_田舎道_2分 ／ 神々しいB_雅楽_3分"
   ],
@@ -704,7 +707,11 @@ const CATEGORIES = [
  {code:"B", title:"カフェ時間", status:"未試聴", scene:"カフェ・甘味処でひと息",
   core:"soft jazz piano trio, brushed drums, warm upright bass, cozy cafe afternoon, 84 bpm, gentle and mellow, clean recording"},
  {code:"C", title:"木もれ日", status:"未試聴", scene:"森の小道・公園・緑の多い場所",
-  core:"ambient felt piano, soft string pad, gentle marimba, sunlight through leaves, airy and peaceful, 70 bpm, spacious"}
+  core:"ambient felt piano, soft string pad, gentle marimba, sunlight through leaves, airy and peaceful, 70 bpm, spacious"},
+ {code:"D", title:"湖畔ぼんやり", status:"未試聴", scene:"湖・池のほとり・水辺のベンチ",
+  core:"solo harp, soft wooden flute, warm cello, gentle lakeside breeze, 66 bpm, dreamy and slow, light rises and falls"},
+ {code:"E", title:"駅で待ちぼうけ", status:"未試聴", scene:"無人駅・ホームで電車を待つ",
+  core:"soft bossa nova groove, nylon string guitar, clean electric guitar with soft tremolo, light shaker, quiet countryside station, 92 bpm, easygoing and warm"}
 ]},
 {id:"aishu", group:"気分・感情", name:"🌆 哀愁", summary:"ちょっと切ない・旅の終わりかけ・ノスタルジー。", exclude:EX_BASE, st:ST_CALM, tracks:[
  {code:"A", title:"夕暮れのローカル線", status:"未試聴", scene:"夕方の車窓・無人駅",
@@ -720,7 +727,11 @@ const CATEGORIES = [
  {code:"B", title:"旅の終わりに", status:"未試聴", scene:"帰り道・振り返り・ラストシーン",
   core:"acoustic guitar strumming, strings, soft drums, uplifting and hopeful, bittersweet farewell, 90 bpm, warm and bright"},
  {code:"C", title:"大きな感動", status:"未試聴", scene:"ハイライト・一番見せたい瞬間",
-  core:"orchestral swell, french horn melody fragments, timpani rolls, soaring strings, epic but warm, 80 bpm, cinematic"}
+  core:"orchestral swell, french horn melody fragments, timpani rolls, soaring strings, epic but warm, 80 bpm, cinematic"},
+ {code:"D", title:"みんなでよかったね", status:"未試聴", scene:"夫婦・友人旅のあたたかい瞬間",
+  core:"warm acoustic guitar and piano duet, soft glockenspiel, gentle hand claps joining later, heartwarming togetherness, starts small and blooms into a bright full band, 96 bpm"},
+ {code:"E", title:"静かに噛みしめる", status:"未試聴", scene:"言葉にならない景色・ひとりで余韻にひたる",
+  core:"solo piano opening, a single violin joins, slow build to full strings then back to solo piano, intimate and moving, 64 bpm"}
 ]},
 {id:"zekkei", group:"気分・感情", name:"🏞️ 絶景", summary:"景色がひらける・「わぁ…」となる瞬間（神社以外）。", exclude:EX_BASE, st:ST_BUILD, tracks:[
  {code:"A", title:"海がひらける", status:"未試聴", scene:"展望台・海岸線・岬",
@@ -728,7 +739,11 @@ const CATEGORIES = [
  {code:"B", title:"山の頂上", status:"未試聴", scene:"山頂・峠・ロープウェイの先",
   core:"cinematic post-rock, shimmering delayed electric guitar, building drums, wide mountain panorama, 96 bpm, grand and clear"},
  {code:"C", title:"雲海・朝焼け", status:"未試聴", scene:"早朝・雲海・朝焼け・夕焼け",
-  core:"ambient piano, harp arpeggios, warm evolving pad, dawn sky over sea of clouds, 60 bpm, breathtaking and calm"}
+  core:"ambient piano, harp arpeggios, warm evolving pad, dawn sky over sea of clouds, 60 bpm, breathtaking and calm"},
+ {code:"D", title:"花と紅葉のじゅうたん", status:"未試聴", scene:"花畑・紅葉・桜並木",
+  core:"sparkling celesta, pizzicato strings, bright flute, lush string swells, colorful seasonal scenery, 88 bpm, dreamy and blooming"},
+ {code:"E", title:"大パノラマ", status:"未試聴", scene:"ロープウェイ・展望台から一望",
+  core:"epic modern cinematic, pulsing synth arpeggio, big tom drums, soaring strings, wide aerial panorama, 120 bpm, exhilarating, sudden quiet moment then a huge final rise"}
 ]},
 {id:"sougon", group:"気分・感情", name:"🏯 荘厳", summary:"お城・大滝・洋館など（神社は「神々しい」へ）。", exclude:EX_BASE, st:ST_BUILD, tracks:[
  {code:"A", title:"城・歴史", status:"未試聴", scene:"お城・城跡・歴史ある建物",
@@ -736,7 +751,11 @@ const CATEGORIES = [
  {code:"B", title:"大滝・大自然", status:"未試聴", scene:"滝・渓谷・巨木",
   core:"driving low strings ostinato, cinematic percussion, powerful nature, roaring waterfall, 84 bpm, majestic and intense"},
  {code:"C", title:"洋館・教会", status:"未試聴", scene:"洋館・教会・美術館",
-  core:"pipe organ, string ensemble, solemn and elegant, old western mansion, 64 bpm, reverent and spacious"}
+  core:"pipe organ, string ensemble, solemn and elegant, old western mansion, 64 bpm, reverent and spacious"},
+ {code:"D", title:"巨大なもの", status:"未試聴", scene:"大仏・ダム・大橋・巨大な建造物",
+  core:"deep low brass chords, heavy orchestral drums, slow powerful strings, monumental giant structure, overwhelming scale, 60 bpm, weighty and grand"},
+ {code:"E", title:"雪の名所", status:"未試聴", scene:"雪の城・雪の寺・冬の静かな名所",
+  core:"celesta, glassy bells, slow string chords, soft timpani rolls, solemn snowy landmark, 68 bpm, pure and majestic"}
 ]},
 {id:"zetsubou", group:"気分・感情", name:"😱 絶望", summary:"予定が狂った・品切れ・雨…（コミカル→ガチ）。", exclude:EX_DARK, st:ST_POP, tracks:[
  {code:"A", title:"がーん（コミカル）", status:"未試聴", scene:"売り切れ・定休日・道に迷った",
@@ -769,7 +788,11 @@ const CATEGORIES = [
  {code:"B", title:"ローカル線ガタンゴトン", status:"未試聴", scene:"ローカル線・車窓",
   core:"train rhythm shuffle with brushes, ukulele, light banjo, rolling countryside train ride, 104 bpm, cheerful and steady"},
  {code:"C", title:"朝のワクワク", status:"未試聴", scene:"朝の出発・旅のOP直後",
-  core:"bright indie pop, clean electric guitar riffs, light four on the floor kick, synth bells, morning adventure, 124 bpm, fresh and sparkling"}
+  core:"bright indie pop, clean electric guitar riffs, light four on the floor kick, synth bells, morning adventure, 124 bpm, fresh and sparkling"},
+ {code:"D", title:"船・空港から", status:"未試聴", scene:"フェリー乗り場・港・空港",
+  core:"bright orchestral pop, pizzicato strings, warm horns, light drums, adventurous journey begins, 120 bpm, uplifting and wide"},
+ {code:"E", title:"特急でいざ", status:"未試聴", scene:"新幹線・特急の発車",
+  core:"energetic synth pop, driving bass, punchy drums, plucky synth arpeggio, speed and excitement, 128 bpm, fresh and bright"}
 ]},
 {id:"akarui", group:"移動・ノリ", name:"☀️ 明るい", summary:"晴れ・テンション高め・いい感じ。", exclude:EX_BASE, st:ST_POP, tracks:[
  {code:"A", title:"ウクレレポップ", status:"未試聴", scene:"晴れた日の街歩き",
@@ -777,7 +800,11 @@ const CATEGORIES = [
  {code:"B", title:"ブラスでごきげん", status:"未試聴", scene:"お目当てに到着・テンション上がる",
   core:"bright horn section, funky bass, clean guitar, upbeat groove, cheerful and confident, 108 bpm"},
  {code:"C", title:"シティポップ", status:"未試聴", scene:"港町・都会・海沿いドライブ",
-  core:"city pop instrumental, clean electric guitar cutting, Rhodes piano, slap bass, breezy and stylish, 104 bpm, crisp modern mix"}
+  core:"city pop instrumental, clean electric guitar cutting, Rhodes piano, slap bass, breezy and stylish, 104 bpm, crisp modern mix"},
+ {code:"D", title:"ゆるっと晴れ", status:"未試聴", scene:"のんびり晴れた日・ゆるい明るさが欲しいとき",
+  core:"light reggae groove, offbeat guitar skank, melodica, warm round bass, sunny and carefree, 92 bpm"},
+ {code:"E", title:"青空ドライブ", status:"未試聴", scene:"快晴の高原・ハイテンションな到着",
+  core:"bright pop rock, clean energetic electric guitars, punchy drums, bright piano, sunny highway feeling, 132 bpm, youthful and sparkling"}
 ]},
 {id:"tanoshii", group:"移動・ノリ", name:"🎈 楽しい", summary:"食べ歩き・おとぼけ・ワチャワチャ。", exclude:EX_BASE, st:ST_POP, tracks:[
  {code:"A", title:"食べ歩きぽよん", status:"未試聴", scene:"食べ歩き・屋台",
@@ -785,7 +812,11 @@ const CATEGORIES = [
  {code:"B", title:"おもちゃ箱", status:"未試聴", scene:"おとぼけ・ちょっとしたハプニング",
   core:"toy piano, xylophone, light percussion, quirky and whimsical, cartoonish fun, 128 bpm"},
  {code:"C", title:"スウィング", status:"未試聴", scene:"みんなでワイワイ・お祭り気分（洋）",
-  core:"light swing jazz, small big band, muted trumpet, walking bass, swinging drums, joyful and lively, 140 bpm"}
+  core:"light swing jazz, small big band, muted trumpet, walking bass, swinging drums, joyful and lively, 140 bpm"},
+ {code:"D", title:"名物グルメに夢中", status:"未試聴", scene:"大盛り・名物グルメ・食レポ",
+  core:"funky brass stabs, slap bass, playful clavinet, comedic hits, groovy and fun, 112 bpm"},
+ {code:"E", title:"市場でワイワイ", status:"未試聴", scene:"朝市・市場・試食",
+  core:"latin percussion, congas and bongos, marimba, bright piano montuno, fiesta mood, 124 bpm, cheerful and lively"}
 ]},
 {id:"sanpo", group:"移動・ノリ", name:"🚶 散歩", summary:"歩きのシーン（足元カットに合う、ちょっと弾むリズムで楽しく）。", exclude:EX_BASE, st:ST_POP, tracks:[
  {code:"A", title:"街ぶらり", status:"未試聴", scene:"街なか・路地",
@@ -793,7 +824,11 @@ const CATEGORIES = [
  {code:"B", title:"田舎道", status:"未試聴", scene:"田んぼ道・川沿い・のどかな道",
   core:"strummed acoustic guitar, mandolin, melodica, hand claps, bouncy upright bass, birdsong feel, cheerful skipping country walk, 106 bpm, sunny and happy"},
  {code:"C", title:"商店街", status:"未試聴", scene:"商店街・門前町・温泉街以外の街並み",
-  core:"marimba, ukulele, glockenspiel, bouncy tuba bass, hand claps, playful skipping rhythm, lively friendly shopping street, 112 bpm, cheerful and fun"}
+  core:"marimba, ukulele, glockenspiel, bouncy tuba bass, hand claps, playful skipping rhythm, lively friendly shopping street, 112 bpm, cheerful and fun"},
+ {code:"D", title:"朝さんぽ", status:"未試聴", scene:"宿のまわり・朝の街",
+  core:"gentle acoustic guitar, soft flute, light shaker, easy footsteps rhythm, fresh morning air, 100 bpm, crisp and cheerful"},
+ {code:"E", title:"坂道と石段", status:"未試聴", scene:"坂の街・石段をのぼる",
+  core:"upbeat indie folk, stomp and clap rhythm, acoustic guitar, glockenspiel, recorder, climbing a hilly town, 116 bpm, energetic and sunny"}
 ]},
 {id:"idou", group:"移動・ノリ", name:"🚌 移動", summary:"乗っている最中・道中のつなぎ（「出発」の瞬間のあと）。明るく一定のリズムで景色を流す。", exclude:EX_BASE, st:ST_POP, tracks:[
  {code:"A", title:"車窓ぼんやり", status:"未試聴", scene:"電車の窓・流れる景色をながめる",
@@ -801,7 +836,11 @@ const CATEGORIES = [
  {code:"B", title:"バス・ドライブ", status:"未試聴", scene:"路線バス・山道・海沿いの道",
   core:"bright electronic pop, sparkling synth arpeggio, bouncy bass, crisp upbeat beat, hand claps, sunny road trip cruising, 110 bpm, breezy and happy"},
  {code:"C", title:"早送りタイムラプス", status:"未試聴", scene:"乗り換え・長距離移動を早送りで",
-  core:"fast playful montage, bright staccato strings, sparkling piano stabs, glockenspiel, tight upbeat drums, ticking clock feel, quick travel timelapse, 136 bpm, energetic and cheerful"}
+  core:"fast playful montage, bright staccato strings, sparkling piano stabs, glockenspiel, tight upbeat drums, ticking clock feel, quick travel timelapse, 136 bpm, energetic and cheerful"},
+ {code:"D", title:"船でゆらゆら", status:"未試聴", scene:"フェリー・遊覧船・海の上",
+  core:"breezy acoustic guitar, marimba, light steel drums, swaying 6/8 rhythm, sunny boat ride on the sea, 104 bpm, cheerful"},
+ {code:"E", title:"ぐんぐん上る", status:"未試聴", scene:"ロープウェイ・ケーブルカー・登山電車",
+  core:"rising piano arpeggios, pizzicato strings, light percussion that gradually builds, ascending feeling, 100 bpm, hopeful and bright, steady climb"}
 ]},
 {id:"umi", group:"移動・ノリ", name:"🌊 海系", summary:"海辺・港・ビーチ。", exclude:EX_BASE, st:ST_POP, tracks:[
  {code:"A", title:"南国", status:"未試聴", scene:"南の島・ヤシの木・青い海",
@@ -860,7 +899,11 @@ const CATEGORIES = [
  {code:"B", title:"しみじみ自分語り", status:"未試聴", scene:"旅の想い・チャンネルのこと・締めのひとこと",
   core:"ambient, soft felt piano, sparse notes with space, warm cello pad, reflective and sincere, 68 bpm, quiet background"},
  {code:"C", title:"ちょっと考えごと", status:"未試聴", scene:"「そういえば…」「思ったんですけど」の問いかけ",
-  core:"ambient, clean chillhop groove, soft Rhodes chords, light brushed beat, thoughtful and curious, 82 bpm, crisp and clear, quiet background"}
+  core:"ambient, clean chillhop groove, soft Rhodes chords, light brushed beat, thoughtful and curious, 82 bpm, crisp and clear, quiet background"},
+ {code:"D", title:"旅をふりかえる", status:"未試聴", scene:"締めの振り返り・旅のまとめ",
+  core:"ambient, soft acoustic guitar fingerpicking, warm piano dots, gentle nostalgic glow, small swells between phrases, 76 bpm, quiet background"},
+ {code:"E", title:"クスッと小ネタ", status:"未試聴", scene:"ボケ字幕・ちょっとした豆知識",
+  core:"ambient, light pizzicato strings, soft marimba, playful and gentle, sparse, 100 bpm, quiet background"}
 ]},
 {id:"matsuri", group:"和", name:"🏮 祭り", summary:"日本の夏祭り・お囃子。大太鼓の低音を主役に、三味線なし。",
  exclude:"shamisen, strings, guitar, koto, guzheng, erhu, pipa, gong, chinese, oriental, vocals, pop song, karaoke, chorus, synth, piano",
@@ -876,7 +919,11 @@ const CATEGORIES = [
    style:"Japanese kumi-daiko drum ensemble, massive odaiko booms, call and response between drum groups, shime-daiko driving pulse, rare short shinobue accents, portable shrine procession, heroic and powerful, 104 bpm, cinematic and grounded, deep low-end, punchy clean mix, instrumental only, no vocals, no lead melody, no chorus",
    tip:"笛控えめなので、構成タグの「Flute Section」を「Drum Call and Response」に変えるともっと太鼓っぽくなる"},
   {code:"C", title:"夜祭り・盆踊り", status:"未試聴", scene:"提灯・浴衣・やぐらのまわりをぶらぶら",
-   style:"Japanese bon odori summer night festival, relaxed swinging taiko rhythm, soft odaiko thump, light chanchiki bell, gentle shinobue melody fragments, paper lanterns glowing, warm and nostalgic, 92 bpm, laid-back and cheerful, distant festival ambience, travel vlog background music, underscore, instrumental only, no vocals, no lead melody, no chorus, clear mix"}
+   style:"Japanese bon odori summer night festival, relaxed swinging taiko rhythm, soft odaiko thump, light chanchiki bell, gentle shinobue melody fragments, paper lanterns glowing, warm and nostalgic, 92 bpm, laid-back and cheerful, distant festival ambience, travel vlog background music, underscore, instrumental only, no vocals, no lead melody, no chorus, clear mix"},
+  {code:"D", title:"秋祭り・獅子舞", status:"未試聴", scene:"秋祭り・獅子舞・里神楽",
+   style:"Japanese autumn harvest festival, shishimai lion dance, quick playful shinobue phrases, kagura suzu bells, light shime-daiko patter, odaiko accents, 126 bpm, playful and auspicious, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix with strong low end"},
+  {code:"E", title:"花火の夜", status:"未試聴", scene:"花火大会の前後・夜空",
+   style:"Japanese summer night fireworks, slow powerful odaiko booms like fireworks bursting, long shinobue melody, soft furin wind chimes, wide night sky, 80 bpm, emotional build to a big drum climax then calm, travel vlog background music, underscore, instrumental only, no vocals, no chorus, deep low-end, clear mix"}
  ]},
 {id:"kougou", group:"和", name:"⛩️ 神々しい", summary:"日本のお正月（寿司屋で流れるあの雰囲気）をベースに、神聖さをプラス。",
  exclude:"chinese, Chinese New Year, Lunar New Year, guzheng, erhu, pipa, dizi, yangqin, gong, oriental, heavy vibrato, vocals, pop song, karaoke, chorus, synth",
@@ -893,7 +940,11 @@ const CATEGORIES = [
    style:"Japanese gagaku court music inspired, sho mouth organ sustained clusters, ryuteki dragon flute, kagura suzu bells, soft wooden clappers, ancient Shinto ritual, mysterious and solemn, very slow 54 bpm, floating and timeless, deep spacious reverb, sacred stillness, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix"},
   {code:"C", title:"絶景・ご来光", status:"とても良い（⑥ベース）", scene:"鳥居越しの海・山頂の神社・朝日",
    style:"majestic Japanese ambient, rising sho mouth organ chords, shakuhachi long tones, shimmering kagura suzu bells, distant odaiko hits for weight, soft warm string pad, first sunrise over a sacred mountain, divine light spreading, slow 58 bpm, grand spacious reverb, slow build to a radiant peak, instrumental only, no vocals, no chorus, clear mix",
-   tip:"【3分】は構成タグの「Gentle Build」を「Rising to Peak」に変えると、最後に光が満ちる感じが出る"}
+   tip:"【3分】は構成タグの「Gentle Build」を「Rising to Peak」に変えると、最後に光が満ちる感じが出る"},
+  {code:"D", title:"森の奥の社", status:"未試聴", scene:"杉並木・苔むした参道・奥宮",
+   style:"Japanese sacred forest ambient, distant shakuhachi calls, Japanese koto in sokyoku style, hirajoshi scale, no pitch bending, wooden chimes, deep forest stillness, gentle morning mist, 60 bpm, quiet and pure, spacious reverb, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix"},
+  {code:"E", title:"祈りの高まり", status:"未試聴", scene:"拝殿で手を合わせる・御朱印・お参りのあと",
+   style:"uplifting Japanese sacred music, Japanese koto in sokyoku style, hirajoshi scale, no pitch bending, gentle shinobue melody, steady soft shime-daiko pulse, kagura suzu bells, bright hopeful prayer, 76 bpm, builds from quiet to bright and warm, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix"}
  ]}
 /* ここに次のジャンルを追加 ↓（コピペして中身を書きかえる）
 ,{id:"xxx", group:"気分・感情", name:"🎵 新ジャンル", summary:"", exclude:EX_BASE, st:ST_POP, tracks:[
