@@ -60,7 +60,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
 <aside id="side"></aside>
 <div class="wrap">
 <header>
-  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 1.6</span></h1>
+  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 1.7</span></h1>
   <p>オリジナル曲とBGMのSunoプロンプト集｜行ってよかった！を集めてます</p>
 </header>
 <main id="main"></main>
@@ -73,7 +73,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
    track に core を書くと、旅BGM化ワード（SUFFIX）が自動で後ろに付く。
    style を書いた場合はそのまま使う。
    ========================================================= */
-const UPDATED = "2026-12-21";
+const UPDATED = "2026-12-22";
 /* =========================================================
    🎤 オリジナル曲（歌）
    新しい曲は SONGS に追加するだけ。blocks に Style・歌詞などを並べる。
@@ -773,7 +773,9 @@ const CATEGORIES = [
  {code:"B", title:"冬の港町", status:"未試聴", scene:"人の少ない港・寒い日の海",
   core:"solo cello, sparse piano, cold sea breeze mood, lonely harbor town in winter, 66 bpm, quiet and wistful"},
  {code:"C", title:"昭和レトロ", status:"未試聴", scene:"古い商店街・レトロ喫茶・純喫茶",
-  core:"accordion, vibraphone, soft upright bass, retro showa era nostalgia, gentle waltz in 3/4, 88 bpm, bittersweet and charming"}
+  core:"accordion, vibraphone, soft upright bass, retro showa era nostalgia, gentle waltz in 3/4, 88 bpm, bittersweet and charming"},
+ {code:"D", title:"雨の窓辺", status:"未試聴", scene:"雨の日の車窓・カフェの窓ぎわ",
+  core:"soft Rhodes piano, clean electric guitar with gentle reverb, brushed drums, warm double bass, rainy window mood, 82 bpm, bittersweet and stylish"}
 ]},
 {id:"kandou", group:"気分・感情", name:"✨ 感動", summary:"じーんとくる瞬間・旅のクライマックス。", exclude:EX_BASE, st:ST_BUILD, tracks:[
  {code:"A", title:"胸がじーん", status:"未試聴", scene:"優しさに触れた・思い出の場所",
@@ -817,7 +819,9 @@ const CATEGORIES = [
  {code:"B", title:"しょんぼり", status:"未試聴", scene:"雨で予定変更・ひとりで反省",
   core:"lonely sparse piano, soft rain ambience, melancholic and small, 60 bpm, gentle"},
  {code:"C", title:"ガチ絶望", status:"未試聴", scene:"大ピンチ・終電を逃した",
-  core:"dark low string drone, deep piano hits, heavy and hopeless, 50 bpm, cinematic tension"}
+  core:"dark low string drone, deep piano hits, heavy and hopeless, 50 bpm, cinematic tension"},
+ {code:"D", title:"あたふた大ピンチ", status:"未試聴", scene:"乗り遅れそう・忘れ物・大あわて",
+  core:"frantic pizzicato strings, staccato clarinet, scrambling snare brushes, tiptoe bass, comedic panic, 138 bpm, breathless and funny"}
 ]},
 {id:"kyoufu", group:"気分・感情", name:"👻 恐怖", summary:"薄暗い場所・心霊っぽい雰囲気（コミカル→ガチ）。", exclude:EX_DARK, st:ST_CALM, tracks:[
  {code:"A", title:"ちょっとこわい（コミカル）", status:"未試聴", scene:"古い建物・夜道をこわごわ",
@@ -825,7 +829,9 @@ const CATEGORIES = [
  {code:"B", title:"洞窟・トンネル", status:"未試聴", scene:"鍾乳洞・トンネル・地下",
   core:"dark ambient drone, dripping water echoes, distant low rumble, cold underground cave, 50 bpm, eerie"},
  {code:"C", title:"ガチホラー", status:"未試聴", scene:"本気でこわい場面",
-  core:"dissonant strings, slow heartbeat percussion, rising tension, horror suspense, 60 bpm, unsettling"}
+  core:"dissonant strings, slow heartbeat percussion, rising tension, horror suspense, 60 bpm, unsettling"},
+ {code:"D", title:"霧の山道", status:"未試聴", scene:"霧の森・人けのない道・夜の神社の外",
+  core:"breathy low flute, bowed metal textures, sparse deep piano notes, whispering wind ambience, foggy mountain path, 70 bpm, mysterious and uneasy"}
 ]},
 {id:"yuukyu", group:"気分・感情", name:"⏳ 悠久", summary:"長い時の流れ・歴史・自然の雄大さ。", exclude:EX_JP, st:ST_CALM, tracks:[
  {code:"A", title:"古道・旧街道", status:"未試聴", scene:"石畳・宿場町・古い参詣道",
@@ -833,7 +839,9 @@ const CATEGORIES = [
  {code:"B", title:"大河の流れ", status:"未試聴", scene:"大きな川・平野・長い橋",
   core:"slow orchestral strings, warm horn, flowing harp, vast river through ages, 66 bpm, majestic and calm"},
  {code:"C", title:"星空", status:"未試聴", scene:"夜空・星・静かな夜",
-  core:"ambient piano, celesta, soft evolving pads, starry night sky, infinite and peaceful, 50 bpm"}
+  core:"ambient piano, celesta, soft evolving pads, starry night sky, infinite and peaceful, 50 bpm"},
+ {code:"D", title:"古墳・遺跡", status:"未試聴", scene:"古墳・遺跡・巨石・資料館",
+  core:"wooden log drum pulse, clay ocarina, low cello drone, warm strings slowly rising, ancient ruins under open sky, 76 bpm, mystical and grand"}
 ]},
 /* ================= 移動・ノリ ================= */
 {id:"shuppatsu", group:"移動・ノリ", name:"🚃 出発", summary:"旅のはじまり・乗り物に乗る瞬間。", exclude:EX_BASE, st:ST_POP, tracks:[
@@ -860,17 +868,17 @@ const CATEGORIES = [
  {code:"E", title:"青空ドライブ", status:"未試聴", scene:"快晴の高原・ハイテンションな到着",
   core:"bright pop rock, clean energetic electric guitars, punchy drums, bright piano, sunny highway feeling, 132 bpm, youthful and sparkling"}
 ]},
-{id:"tanoshii", group:"移動・ノリ", name:"🎈 楽しい", summary:"食べ歩き・おとぼけ・ワチャワチャ。", exclude:EX_BASE, st:ST_POP, tracks:[
- {code:"A", title:"食べ歩きぽよん", status:"未試聴", scene:"食べ歩き・屋台",
-  core:"bouncy pizzicato strings, bassoon, comedic and cute, playful hopping rhythm, 120 bpm"},
- {code:"B", title:"おもちゃ箱", status:"未試聴", scene:"おとぼけ・ちょっとしたハプニング",
-  core:"toy piano, xylophone, light percussion, quirky and whimsical, cartoonish fun, 128 bpm"},
+{id:"tanoshii", group:"移動・ノリ", name:"🎈 楽しい", summary:"食べ歩き・おとぼけ・ワチャワチャ。ちょっと大人っぽくノリノリに。", exclude:EX_BASE + ", childish, kids music, toy piano, cartoon, circus", st:ST_POP, tracks:[
+ {code:"A", title:"食べ歩きグルーヴ", status:"未試聴", scene:"食べ歩き・屋台",
+  core:"feel-good soul pop groove, clean guitar cutting, plucky upright bass, finger snaps, tight crisp drums, light brass accents, stylish street food stroll, 118 bpm, upbeat and danceable"},
+ {code:"B", title:"寄り道ファンク", status:"未試聴", scene:"おとぼけ・ちょっとしたハプニング",
+  core:"quirky organ funk, Wurlitzer riffs, cheeky clarinet licks, syncopated bass, snappy drums, witty and stylish, 104 bpm, head-nodding groove"},
  {code:"C", title:"スウィング", status:"未試聴", scene:"みんなでワイワイ・お祭り気分（洋）",
-  core:"light swing jazz, small big band, muted trumpet, walking bass, swinging drums, joyful and lively, 140 bpm"},
+  core:"hot swing jazz, punchy small big band, muted trumpet riffs, driving walking bass, energetic swing drums, classy and lively, foot-tapping, 144 bpm"},
  {code:"D", title:"名物グルメに夢中", status:"未試聴", scene:"大盛り・名物グルメ・食レポ",
-  core:"funky brass stabs, slap bass, playful clavinet, comedic hits, groovy and fun, 112 bpm"},
+  core:"tight modern funk, punchy brass stabs, slap bass, clavinet riffs, crisp drums, confident and groovy, 112 bpm, irresistible dance feel"},
  {code:"E", title:"市場でワイワイ", status:"未試聴", scene:"朝市・市場・試食",
-  core:"latin percussion, congas and bongos, marimba, bright piano montuno, fiesta mood, 124 bpm, cheerful and lively"}
+  core:"stylish latin jazz, congas and bongos, bright piano montuno, punchy horns, syncopated bass, vibrant market energy, 128 bpm, hot and danceable"}
 ]},
 {id:"sanpo", group:"移動・ノリ", name:"🚶 散歩", summary:"歩きのシーン（足元カットに合う、ちょっと弾むリズムで楽しく）。", exclude:EX_BASE, st:ST_POP, tracks:[
  {code:"A", title:"街ぶらり", status:"未試聴", scene:"街なか・路地",
@@ -902,7 +910,9 @@ const CATEGORIES = [
  {code:"B", title:"爽やか海辺", status:"未試聴", scene:"海沿いを歩く・砂浜",
   core:"bright acoustic pop, surf guitar twang, light drums, refreshing seaside summer, 110 bpm, clear and sparkling"},
  {code:"C", title:"夕凪", status:"未試聴", scene:"夕方の海・堤防・港",
-  core:"soft electric piano, gentle bass, light ocean waves texture, calm evening harbor, chill and warm, 72 bpm"}
+  core:"soft electric piano, gentle bass, light ocean waves texture, calm evening harbor, chill and warm, 72 bpm"},
+ {code:"D", title:"荒波と断崖", status:"未試聴", scene:"断崖・灯台・冬の荒い海",
+  core:"driving acoustic guitar, bold cello riffs, deep tom drums, crashing waves energy, rugged cliffs and lighthouse, 122 bpm, dramatic and refreshing"}
 ]},
 /* ================= 宿・ごはん ================= */
 {id:"asagohan", group:"宿・ごはん", name:"🍳 朝ごはん", summary:"朝食シーン（ふんわり・さわやか）。", exclude:EX_JP, st:ST_POP, tracks:[
@@ -911,7 +921,9 @@ const CATEGORIES = [
  {code:"B", title:"洋風ブレックファスト", status:"未試聴", scene:"パン・カフェモーニング",
   core:"bossa nova nylon guitar, light flute, soft percussion, sunny breakfast table, 100 bpm, bright and gentle"},
  {code:"C", title:"ホテルビュッフェ", status:"未試聴", scene:"朝食バイキング・選ぶの楽しい",
-  core:"bright light jazz piano, vibraphone, brushed drums, cheerful hotel morning, 112 bpm"}
+  core:"bright light jazz piano, vibraphone, brushed drums, cheerful hotel morning, 112 bpm"},
+ {code:"D", title:"港の朝ごはん", status:"未試聴", scene:"朝市の海鮮丼・漁港の食堂",
+  core:"cheerful acoustic guitar, melodica, light hand percussion, bouncy upright bass, lively fishing port morning, 122 bpm, fresh and hungry for breakfast"}
 ]},
 {id:"yorugohan", group:"宿・ごはん", name:"🍶 夜ご飯", summary:"夕食・地酒・居酒屋。", exclude:EX_JP, st:ST_CALM, tracks:[
  {code:"A", title:"旅館の会席", status:"未試聴", scene:"部屋食・会席料理",
@@ -919,7 +931,9 @@ const CATEGORIES = [
  {code:"B", title:"居酒屋・地酒", status:"未試聴", scene:"居酒屋・地酒で乾杯",
   core:"warm acoustic blues guitar, upright bass, light hand percussion, cozy pub evening, relaxed and friendly, 88 bpm"},
  {code:"C", title:"洋食ディナー", status:"未試聴", scene:"レストラン・ホテルディナー",
-  core:"smooth jazz piano, soft tenor saxophone, gentle brushes, romantic evening dinner, 76 bpm, elegant"}
+  core:"smooth jazz piano, soft tenor saxophone, gentle brushes, romantic evening dinner, 76 bpm, elegant"},
+ {code:"D", title:"囲炉裏とお鍋", status:"未試聴", scene:"囲炉裏・鍋・山の宿の夕食",
+  core:"warm fingerpicked acoustic guitar, soft wooden flute, mellow cello, gentle hand drum, crackling hearth coziness, 98 bpm, homely and heartwarming"}
 ]},
 {id:"roomtour", group:"宿・ごはん", name:"🛏️ ルームツアー", summary:"宿の部屋紹介（テンポよく見せる）。", exclude:EX_JP, st:ST_POP, tracks:[
  {code:"A", title:"ワクワク紹介", status:"未試聴", scene:"お部屋に入った瞬間・設備紹介",
@@ -927,7 +941,9 @@ const CATEGORIES = [
  {code:"B", title:"おしゃれ宿", status:"未試聴", scene:"デザイナーズ・リゾートホテル",
   core:"chill house, soft four on the floor, warm Rhodes, airy pads, stylish modern hotel, 110 bpm, clean"},
  {code:"C", title:"和室・老舗旅館", status:"未試聴", scene:"畳・床の間・老舗",
-  core:"modern Japanese chill, Japanese koto in sokyoku style, hirajoshi scale, no pitch bending, soft hip hop beat, warm bass, tatami room calm, 86 bpm, clean mix"}
+  core:"modern Japanese chill, Japanese koto in sokyoku style, hirajoshi scale, no pitch bending, soft hip hop beat, warm bass, tatami room calm, 86 bpm, clean mix"},
+ {code:"D", title:"古民家・コテージ", status:"未試聴", scene:"古民家宿・コテージ・一棟貸し",
+  core:"breezy folk pop, acoustic guitar, brushed drums, warm whistle-like flute, wooden percussion, exploring a cozy cottage, 100 bpm, natural and cheerful"}
 ]},
 {id:"onsen", group:"宿・ごはん", name:"♨️ 温泉", summary:"温泉の前後・温泉街（入浴中は基本 環境音のみ）。", exclude:EX_JP, st:ST_CALM, tracks:[
  {code:"A", title:"湯上がりほっこり", status:"未試聴", scene:"湯上がり・休憩処・牛乳",
@@ -935,7 +951,9 @@ const CATEGORIES = [
  {code:"B", title:"露天の静寂", status:"未試聴", scene:"露天風呂の外観・湯けむり・夜",
   core:"ambient, shakuhachi soft breaths, warm pads, light water ambience, steam rising, deep calm, 56 bpm, spacious"},
  {code:"C", title:"温泉街ぶらり", status:"未試聴", scene:"温泉街・浴衣で散策",
-  core:"marimba, shinobue light melody, soft taiko pulse, wooden clicks, nostalgic hot spring town stroll, 96 bpm, cheerful"}
+  core:"marimba, shinobue light melody, soft taiko pulse, wooden clicks, nostalgic hot spring town stroll, 96 bpm, cheerful"},
+ {code:"D", title:"湯めぐり手形", status:"未試聴", scene:"外湯めぐり・足湯のはしご",
+  core:"light groovy acoustic guitar, melodica, round bass, wooden percussion, soft hand claps, hopping between hot springs, 108 bpm, happy and refreshed"}
 ]},
 {id:"lounge", group:"宿・ごはん", name:"🍸 ラウンジ系", summary:"ロビー・ラウンジ・バー・夜景。", exclude:EX_JP, st:ST_CALM, tracks:[
  {code:"A", title:"ホテルラウンジ", status:"未試聴", scene:"ロビー・ラウンジでくつろぐ",
@@ -944,7 +962,9 @@ const CATEGORIES = [
   core:"ambient, soft electric piano, breathy shakuhachi accents, warm pads, minimal soft beat, modern Japanese hotel lobby, 76 bpm, calm and refined",
   tip:"以前「中国っぽい」問題があったので、琴は入れていません"},
  {code:"C", title:"夜景バー", status:"未試聴", scene:"バー・夜景・ナイトクルーズ",
-  core:"chill nu jazz, muted trumpet, soft electric piano, deep bass, night city lights, 92 bpm, smooth"}
+  core:"chill nu jazz, muted trumpet, soft electric piano, deep bass, night city lights, 92 bpm, smooth"},
+ {code:"D", title:"暖炉と本", status:"未試聴", scene:"ライブラリー・暖炉・夜ふかしの一杯",
+  core:"solo jazz guitar, warm felt piano, soft double bass, clean intimate recording, fireside library evening, 66 bpm, intimate and unhurried"}
 ]},
 /* ================= 和 ================= */
 {id:"katari", group:"語り", name:"💬 語り", summary:"字幕で語りかける・自己紹介・ふと思ったことを話す場面の下に敷くBGM。字幕が主役なので、メロディは控えめ。", exclude:EX_BASE, st:ST_CALM, tracks:[
@@ -979,7 +999,7 @@ const CATEGORIES = [
   {code:"E", title:"花火の夜", status:"未試聴", scene:"花火大会の前後・夜空",
    style:"Japanese summer night fireworks, slow powerful odaiko booms like fireworks bursting, long shinobue melody, soft furin wind chimes, wide night sky, 80 bpm, emotional build to a big drum climax then calm, travel vlog background music, underscore, instrumental only, no vocals, no chorus, deep low-end, clear mix"}
  ]},
-{id:"kougou", group:"和", name:"⛩️ 神々しい", summary:"日本のお正月（寿司屋で流れるあの雰囲気）をベースに、神聖さをプラス。",
+{id:"kougou", group:"和", name:"⛩️ 神々しい", summary:"日本のお正月（寿司屋で流れるあの雰囲気）をベースに、神聖さをプラス。少しテンポよく、明るめ。",
  exclude:"chinese, Chinese New Year, Lunar New Year, guzheng, erhu, pipa, dizi, yangqin, gong, oriental, heavy vibrato, vocals, pop song, karaoke, chorus, synth",
  excludeNote:"A・Bで勝手にドラムが入ったら、そのときだけ「drums」を足す（Cは太鼓を使うので足さない）",
  st:{
@@ -988,17 +1008,18 @@ const CATEGORIES = [
   "3分":"[Intro: sho chord and bells]\n[Main Theme]\n[Quiet Section]\n[Gentle Build]\n[Main Theme]\n[Quiet Section]\n[Outro: sho fade]\n[End]"
  },
  tracks:[
-  {code:"A", title:"お正月の参道", status:"とても良い（⑤ベース）", scene:"参道・手水舎・お参り",
-   style:"traditional Japanese hogaku, sacred Shinto shrine atmosphere, Japanese koto in sokyoku style, hirajoshi scale, sparse and graceful plucking, no pitch bending, shakuhachi breathy flute, soft sho chords, kagura suzu bells, oshogatsu morning, warm and auspicious, slow 64 bpm, spacious reverb, plenty of silence between phrases, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix"},
+  {code:"A", title:"お正月の参道", status:"明るめに調整・未試聴", scene:"参道・手水舎・お参り",
+   style:"traditional Japanese hogaku, sacred Shinto shrine atmosphere, Japanese koto in sokyoku style, hirajoshi scale, graceful flowing plucking, no pitch bending, shakuhachi breathy flute, soft sho chords, kagura suzu bells, sunny oshogatsu morning, bright and auspicious, gently flowing 78 bpm, airy reverb, light breathing space between phrases, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix",
+   tip:"前の落ち着いた感じに戻したいときは「gently flowing 78 bpm」を「slow 64 bpm」に、「bright and auspicious」を「warm and auspicious」に"},
   {code:"B", title:"雅楽・神楽", status:"未試聴", scene:"御神木・本殿・神楽殿など空気が張りつめた場面",
-   style:"Japanese gagaku court music inspired, sho mouth organ sustained clusters, ryuteki dragon flute, kagura suzu bells, soft wooden clappers, ancient Shinto ritual, mysterious and solemn, very slow 54 bpm, floating and timeless, deep spacious reverb, sacred stillness, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix"},
-  {code:"C", title:"絶景・ご来光", status:"とても良い（⑥ベース）", scene:"鳥居越しの海・山頂の神社・朝日",
-   style:"majestic Japanese ambient, rising sho mouth organ chords, shakuhachi long tones, shimmering kagura suzu bells, distant odaiko hits for weight, soft warm string pad, first sunrise over a sacred mountain, divine light spreading, slow 58 bpm, grand spacious reverb, slow build to a radiant peak, instrumental only, no vocals, no chorus, clear mix",
-   tip:"【3分】は構成タグの「Gentle Build」を「Rising to Peak」に変えると、最後に光が満ちる感じが出る"},
+   style:"Japanese gagaku court music inspired, sho mouth organ sustained clusters, ryuteki dragon flute, kagura suzu bells, soft wooden clappers, ancient Shinto ritual, serene and luminous, gently moving 62 bpm, floating and timeless, airy spacious reverb, soft morning light, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix"},
+  {code:"C", title:"絶景・ご来光", status:"明るめに調整・未試聴", scene:"鳥居越しの海・山頂の神社・朝日",
+   style:"majestic Japanese ambient, rising sho mouth organ chords, shakuhachi long tones, shimmering kagura suzu bells, distant odaiko hits for weight, soft warm string pad, first sunrise over a sacred mountain, bright divine light spreading, flowing 68 bpm, hopeful and uplifting, grand airy reverb, slow build to a radiant peak, instrumental only, no vocals, no chorus, clear mix",
+   tip:"【3分】は構成タグの「Gentle Build」を「Rising to Peak」に変えると、最後に光が満ちる感じが出る。前のゆったり感に戻したいときは「flowing 68 bpm」を「slow 58 bpm」に"},
   {code:"D", title:"森の奥の社", status:"未試聴", scene:"杉並木・苔むした参道・奥宮",
-   style:"Japanese sacred forest ambient, distant shakuhachi calls, Japanese koto in sokyoku style, hirajoshi scale, no pitch bending, wooden chimes, deep forest stillness, gentle morning mist, 60 bpm, quiet and pure, spacious reverb, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix"},
+   style:"Japanese sacred forest ambient, distant shakuhachi calls, Japanese koto in sokyoku style, hirajoshi scale, no pitch bending, wooden chimes, sunlight through tall cedar trees, fresh morning air, gentle walking pulse, 72 bpm, pure and bright, spacious reverb, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix"},
   {code:"E", title:"祈りの高まり", status:"未試聴", scene:"拝殿で手を合わせる・御朱印・お参りのあと",
-   style:"uplifting Japanese sacred music, Japanese koto in sokyoku style, hirajoshi scale, no pitch bending, gentle shinobue melody, steady soft shime-daiko pulse, kagura suzu bells, bright hopeful prayer, 76 bpm, builds from quiet to bright and warm, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix"}
+   style:"uplifting Japanese sacred music, Japanese koto in sokyoku style, hirajoshi scale, no pitch bending, gentle shinobue melody, steady soft shime-daiko pulse, kagura suzu bells, bright hopeful prayer, light and lively, 88 bpm, builds from quiet to bright and warm, travel vlog background music, underscore, instrumental only, no vocals, no chorus, clear mix"}
  ]}
 /* ここに次のジャンルを追加 ↓（コピペして中身を書きかえる）
 ,{id:"xxx", group:"気分・感情", name:"🎵 新ジャンル", summary:"", exclude:EX_BASE, st:ST_POP, tracks:[
