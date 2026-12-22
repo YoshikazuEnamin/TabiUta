@@ -60,7 +60,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
 <aside id="side"></aside>
 <div class="wrap">
 <header>
-  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 2.3</span></h1>
+  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 2.4</span></h1>
   <p>オリジナル曲とBGMのSunoプロンプト集｜行ってよかった！を集めてます</p>
 </header>
 <main id="main"></main>
@@ -974,8 +974,13 @@ const CATEGORIES = [
  {code:"B", title:"おしゃれ宿", status:"未試聴", scene:"デザイナーズ・リゾートホテル",
   core:"chill house, soft four on the floor, warm Rhodes, airy pads, stylish modern hotel, 110 bpm, clean"},
  {code:"C", title:"和室・老舗旅館", status:"未試聴", scene:"畳・床の間・老舗",
-  core:"bright major key, relaxed soft hip hop beat, clean acoustic piano, gentle marimba, light woodblock accents, warm round bass, calm tidy room in soft sunlight, 92 bpm, stylish and cozy", st:ST_SUNNY,
-  tip:"三味線・中国っぽさを避けるため、「Japanese」と和楽器を外して洋楽器だけにしています。和の感じは映像におまかせ"},
+  core:"modern Japanese chill, Japanese koto in sokyoku style, hirajoshi scale, crisp graceful plucking, no pitch bending, breathy shakuhachi accents, relaxed soft hip hop beat, warm round bass, light wooden percussion, sunlit tatami room in a historic ryokan, bright and stylish, 90 bpm",
+  st:{
+   "1分":"[Intro: koto and shakuhachi]\n[Main Theme: soft beat enters]\n[Outro: soft fade]\n[End]",
+   "2分":"[Intro: koto and shakuhachi]\n[Main Theme: soft beat enters]\n[Light Section: beat rests, koto and shakuhachi]\n[Main Theme: beat returns, slightly fuller]\n[Outro: soft fade]\n[End]",
+   "3分":"[Intro: koto and shakuhachi]\n[Main Theme: soft beat enters]\n[Light Section: beat rests, koto and shakuhachi]\n[Main Theme: beat returns, slightly fuller]\n[Light Section: shakuhachi and bass]\n[Main Theme: the fullest moment]\n[Outro: soft fade]\n[End]"
+  }, exclude:EX_WA,
+  tip:"琴＋尺八にゆるいビートを合わせた和モダン。もっと老舗っぽく落ち着かせたいときは「relaxed soft hip hop beat」を外す"},
  {code:"D", title:"古民家・コテージ", status:"未試聴", scene:"古民家宿・コテージ・一棟貸し",
   core:"breezy folk pop, acoustic guitar, brushed drums, warm whistle-like flute, wooden percussion, exploring a cozy cottage, 100 bpm, natural and cheerful"}
 ]},
