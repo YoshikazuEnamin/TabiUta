@@ -60,7 +60,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
 <aside id="side"></aside>
 <div class="wrap">
 <header>
-  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 2.1</span></h1>
+  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 2.2</span></h1>
   <p>オリジナル曲とBGMのSunoプロンプト集｜行ってよかった！を集めてます</p>
 </header>
 <main id="main"></main>
@@ -711,6 +711,7 @@ const SUFFIX = "travel vlog background music, underscore, instrumental only, no 
 
 const EX_BASE = "vocals, pop song, karaoke, chorus, lead synth, muffled, vinyl crackle, chinese, erhu, guzheng, pipa, gong, oriental, shamisen";
 const EX_JP   = "vocals, pop song, karaoke, chorus, lead synth, muffled, chinese, Chinese New Year, Lunar New Year, guzheng, erhu, pipa, dizi, yangqin, gong, oriental, heavy vibrato, shamisen";
+const EX_NOWA = EX_JP + ", koto, sanshin, banjo, traditional Japanese, pentatonic"; /* 三味線・中国っぽさを徹底的に避ける */
 const EX_DARK = "vocals, pop song, karaoke, chorus, lead synth, chinese, erhu, guzheng, pipa, gong, oriental, shamisen, jump scare screams";
 
 const ST_POP = {
@@ -934,7 +935,7 @@ const CATEGORIES = [
   core:"driving acoustic guitar, bold cello riffs, deep tom drums, crashing waves energy, rugged cliffs and lighthouse, 122 bpm, dramatic and refreshing"}
 ]},
 /* ================= 宿・ごはん ================= */
-{id:"asagohan", group:"宿・ごはん", name:"🍳 朝ごはん", summary:"朝食シーン（ふんわり・さわやか）。", exclude:EX_JP + ", koto, sanshin, banjo, traditional Japanese, pentatonic", st:ST_POP, tracks:[
+{id:"asagohan", group:"宿・ごはん", name:"🍳 朝ごはん", summary:"朝食シーン（ふんわり・さわやか）。", exclude:EX_NOWA, st:ST_POP, tracks:[
  {code:"A", title:"旅館の朝", status:"未試聴", scene:"旅館の和朝食",
   core:"bright major key, warm acoustic piano, gentle marimba, soft clarinet, light glockenspiel, soft round bass, light shaker, morning sun through the window, happy breakfast table, 88 bpm, fresh and cozy", st:ST_SUNNY,
   tip:"三味線っぽい音が出たので、「Japanese」と篠笛を外して洋楽器だけにしています。和の感じは映像におまかせ"},
@@ -945,9 +946,10 @@ const CATEGORIES = [
  {code:"D", title:"港の朝ごはん", status:"未試聴", scene:"朝市の海鮮丼・漁港の食堂",
   core:"cheerful acoustic guitar, melodica, light hand percussion, bouncy upright bass, lively fishing port morning, 122 bpm, fresh and hungry for breakfast"}
 ]},
-{id:"yorugohan", group:"宿・ごはん", name:"🍶 夜ご飯", summary:"夕食・地酒・居酒屋。", exclude:EX_JP, st:ST_SUNNY, tracks:[
+{id:"yorugohan", group:"宿・ごはん", name:"🍶 夜ご飯", summary:"夕食・地酒・居酒屋。", exclude:EX_NOWA, st:ST_SUNNY, tracks:[
  {code:"A", title:"旅館の会席", status:"未試聴", scene:"部屋食・会席料理",
-  core:"bright and elegant Japanese dinner, Japanese koto in sokyoku style, hirajoshi scale, no pitch bending, light shinobue, warm acoustic piano, soft round bass, delicate wooden percussion, happy anticipation of a feast, 80 bpm, refined and cheerful"},
+  core:"bright major key, elegant acoustic piano, warm cello, soft vibraphone, light harp touches, delicate brushed percussion, soft round bass, happy anticipation of a beautiful multi-course dinner, 80 bpm, refined and cheerful",
+  tip:"三味線・中国っぽさを避けるため、「Japanese」と和楽器を外して洋楽器だけにしています。和の感じは映像におまかせ"},
  {code:"B", title:"居酒屋・地酒", status:"未試聴", scene:"居酒屋・地酒で乾杯",
   core:"bright major key, feel-good acoustic guitar shuffle, bouncy upright bass, light hand percussion, soft harmonica accents, friendly pub evening, cheers with local sake, 98 bpm, warm and merry"},
  {code:"C", title:"洋食ディナー", status:"未試聴", scene:"レストラン・ホテルディナー",
@@ -955,13 +957,14 @@ const CATEGORIES = [
  {code:"D", title:"囲炉裏とお鍋", status:"未試聴", scene:"囲炉裏・鍋・山の宿の夕食",
   core:"bright major key, warm fingerpicked acoustic guitar, cheerful wooden flute, light accordion, soft hand drum, bouncy bass, gathering around a hearth hot pot, 106 bpm, homely and joyful"}
 ]},
-{id:"roomtour", group:"宿・ごはん", name:"🛏️ ルームツアー", summary:"宿の部屋紹介（テンポよく見せる）。", exclude:EX_JP, st:ST_POP, tracks:[
+{id:"roomtour", group:"宿・ごはん", name:"🛏️ ルームツアー", summary:"宿の部屋紹介（テンポよく見せる）。", exclude:EX_NOWA, st:ST_POP, tracks:[
  {code:"A", title:"ワクワク紹介", status:"未試聴", scene:"お部屋に入った瞬間・設備紹介",
   core:"upbeat ukulele, pizzicato strings, glockenspiel, curious and excited, 118 bpm, bright"},
  {code:"B", title:"おしゃれ宿", status:"未試聴", scene:"デザイナーズ・リゾートホテル",
   core:"chill house, soft four on the floor, warm Rhodes, airy pads, stylish modern hotel, 110 bpm, clean"},
  {code:"C", title:"和室・老舗旅館", status:"未試聴", scene:"畳・床の間・老舗",
-  core:"modern Japanese chill, Japanese koto in sokyoku style, hirajoshi scale, no pitch bending, soft hip hop beat, warm bass, tatami room calm, 86 bpm, clean mix"},
+  core:"bright major key, relaxed soft hip hop beat, clean acoustic piano, gentle marimba, light woodblock accents, warm round bass, calm tidy room in soft sunlight, 92 bpm, stylish and cozy", st:ST_SUNNY,
+  tip:"三味線・中国っぽさを避けるため、「Japanese」と和楽器を外して洋楽器だけにしています。和の感じは映像におまかせ"},
  {code:"D", title:"古民家・コテージ", status:"未試聴", scene:"古民家宿・コテージ・一棟貸し",
   core:"breezy folk pop, acoustic guitar, brushed drums, warm whistle-like flute, wooden percussion, exploring a cozy cottage, 100 bpm, natural and cheerful"}
 ]},
