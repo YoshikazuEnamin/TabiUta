@@ -60,7 +60,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
 <aside id="side"></aside>
 <div class="wrap">
 <header>
-  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 2.5</span></h1>
+  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 2.6</span></h1>
   <p>オリジナル曲とBGMのSunoプロンプト集｜行ってよかった！を集めてます</p>
 </header>
 <main id="main"></main>
@@ -652,58 +652,59 @@ const SONGS = [
 光のほうへ`}
   ]},
  {id:"shizuku", group:"旅ごとの歌", name:"💧 しずくの杜", role:"挿入歌（鹿島神宮・御手洗池）", len:"約2分（イントロ約8秒＝曲名テロップ用）", used:"鹿島・香取・大洗ひとり旅① 東国三社編（2026/12/17の旅・12/26公開予定）",
-  memo:"雨の1日目。どの神社も貸し切りみたいに静かで、最後にたどり着いた御手洗池の雨粒の輪っかがテーマ。「雨だったから出会えた」が芯。「わのもよう」は雨粒の“輪”と“和”のダブルミーニング。神社の荘厳さ×和のしっとり系、琴は外して尺八・龍笛・笙・神楽鈴で固める。最初の版は約3分40秒になったので、間奏と2番を削り、1行の音数を減らして80BPMに上げた短縮版で確定。声は大人っぽすぎず、ほんのり可愛め（可愛くなりすぎない）。まだ長いときはDaVinciでアウトロを早めにフェード。",
+  memo:"芯は「あの澄んだ湧き水も、もとは昔降った雨」。思いどおりにならなかった日も、時間がたてばいつか澄んで、だれかをうるおすものになる、という歌。最初の歌詞は見たものをそのまま歌っていて深みが足りなかったので、池や森を直接歌わない形に全面書き直し。サビで「雨が光になる」、ラスサビで「自分の雨がだれかの泉になる」へ広がる。神社の荘厳さ×和のしっとり系で、琴は外して尺八・龍笛・笙・神楽鈴で固める。2分に収めるため84BPM・間奏なし。声は大人っぽすぎず、ほんのり可愛め。まだ長いときはDaVinciでアウトロを早めにフェード。",
   blocks:[
-   {label:"Style欄（ペルソナ：Rさん）", text:`Japanese ballad, short song about 2 minutes, solemn and serene shrine atmosphere, slow tempo around 80 BPM, young female vocal, sweet and gentle, slightly cute but not childish, soft and clear, warm and tender, shakuhachi, ryuteki flute, sho, kagura suzu bells, soft piano, warm strings, sparse deep taiko accents, rain ambience, spacious reverb, cinematic, traditional Japanese aesthetic, clear and airy mix, instrumental intro about 8 seconds before vocals, no instrumental solo, short outro`},
+   {label:"Style欄（ペルソナ：Rさん）", text:`Japanese ballad, short song about 2 minutes, solemn and serene shrine atmosphere, gentle tempo around 84 BPM, young female vocal, sweet and gentle, slightly cute but not childish, soft and clear, warm and tender, shakuhachi, ryuteki flute, sho, kagura suzu bells, soft piano, warm strings, sparse deep taiko accents, rain ambience, spacious reverb, cinematic, traditional Japanese aesthetic, clear and airy mix, instrumental intro about 8 seconds before vocals, gentle emotional swell in final chorus, no instrumental solo, short outro`},
    {label:"Exclude Styles", text:`chinese, erhu, guzheng, pipa, dizi, yangqin, gong, oriental, Chinese New Year, Lunar New Year, shamisen, EDM, rap, upbeat, male vocal, long intro, long outro, instrumental solo, childish voice, anime voice, idol pop`},
    {label:"歌詞欄（Suno用・ひらがな）", text:`[Intro: 4 bars instrumental, rain ambience, kagura suzu, ryuteki]
 
 [Verse]
-しとしと あめの なか
-すぎの みち ぬけた さき
-だれも いない もりの おく
-しずかな いけが まってた
+あおぞらだけを まっていた
+うつむきがちな あさだった
+おもいどおりに ならない ひを
+なかったことに しかけてた
 
 [Pre-Chorus]
-みなもを たたく あまおと
-こころに しみてゆく
+いま てのひらで ひかる みず
+とおい むかしの あめだった
 
 [Chorus]
-あめだったから であえた
-しずくの えがく わの もよう
-すきとおる みずの そこ
-ねがいを そっと おとした
+こぼれた ぶんだけ すんでゆく
+じかんが そっと こしてゆく
+なみだみたいな ひとしずく
+めぐり めぐって ひかりになる
 
 [Final Chorus]
-あめだったから であえた
-しずくの えがく わの もよう
-ぬれた もりの かおりごと
-きょうを おぼえておこう
+いそがなくても すんでゆく
+みえない ところで みちてゆく
+きょうの わたしの この あめも
+いつか だれかの いずみになる
 
 [Short Outro: kagura suzu]
 [End]`},
-   {label:"歌詞（テロップ用・漢字）", text:`しとしと 雨の中
-杉の道 抜けた先
-誰もいない 森の奥
-静かな池が 待ってた
+   {label:"歌詞（テロップ用・漢字）", text:`青空だけを 待っていた
+うつむきがちな 朝だった
+思いどおりに ならない日を
+なかったことに しかけてた
 
-水面をたたく 雨音
-心にしみてゆく
+いま手のひらで 光る水
+遠い昔の 雨だった
 
-雨だったから 出会えた
-しずくの描く 輪の模様
-透き通る 水の底
-願いをそっと 落とした
+こぼれた分だけ 澄んでゆく
+時間がそっと 濾してゆく
+涙みたいな ひとしずく
+めぐりめぐって 光になる
 
-雨だったから 出会えた
-しずくの描く 輪の模様
-濡れた森の 香りごと
-今日を覚えておこう`},
+急がなくても 澄んでゆく
+見えないところで 満ちてゆく
+今日のわたしの この雨も
+いつか誰かの 泉になる`},
    {label:"映像の並び（おすすめ）", text:`イントロ：池のほとりに着いた引き（曲名テロップ）
-Verse：透きとおった水と底の石の寄り
-Pre-Chorus：鳥居や建物が水面に映ってるカット
+Verse：雨の参道や杉並木など、今日の雨の景色
+Pre-Chorus：透きとおった水の寄り
 Chorus：雨粒が跳ねる水面（いちばんの見せ場）
-Final Chorus〜アウトロ：雨の水面のスロー → 余韻`}
+Final Chorus：湧き水や池の引き
+アウトロ：雨の水面のスロー → 余韻`}
   ]}
 ];
 
