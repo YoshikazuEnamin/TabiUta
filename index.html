@@ -60,7 +60,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
 <aside id="side"></aside>
 <div class="wrap">
 <header>
-  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 2.6</span></h1>
+  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 2.7</span></h1>
   <p>オリジナル曲とBGMのSunoプロンプト集｜行ってよかった！を集めてます</p>
 </header>
 <main id="main"></main>
@@ -73,7 +73,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
    track に core を書くと、旅BGM化ワード（SUFFIX）が自動で後ろに付く。
    style を書いた場合はそのまま使う。track に st を書くと、その曲だけ構成タグを変えられる。
    ========================================================= */
-const UPDATED = "2026-12-22";
+const UPDATED = "2026-12-23";
 /* =========================================================
    🎤 オリジナル曲（歌）
    新しい曲は SONGS に追加するだけ。blocks に Style・歌詞などを並べる。
@@ -705,6 +705,131 @@ Pre-Chorus：透きとおった水の寄り
 Chorus：雨粒が跳ねる水面（いちばんの見せ場）
 Final Chorus：湧き水や池の引き
 アウトロ：雨の水面のスロー → 余韻`}
+  ]},
+ {id:"yunagi", group:"旅ごとの歌", name:"🌅 夕凪と朝陽のリフレイン", role:"挿入歌（亀の井ホテル 潮来・朝ごはん）", len:"約3分（イントロ約10秒＝曲名テロップ用）", used:"鹿島・香取・大洗ひとり旅② 亀の井ホテル編（2026/12/17〜18の旅・12/30公開予定）",
+  memo:"朝ごはんを食べながら、ゆうべからのことを思い出す回想ソング。聞いた人が泊まりに行きたくなるように、歌詞はストレート。決めゼリフは「ただいま」。曲名は、ホテルの2つの大浴場「夕凪の湯」「朝陽の湯」と、くり返しよみがえる思い出（リフレイン）から。お香の香り、窓からの北浦、カニ、ふかふかのお布団、パンで大さわぎの鳥たちは全部ほんとの思い出。K-POP版が基本で、サックス入りのシティポップ版のStyleも下に残してある（聞きくらべ用）。ホテル名は最後に1回だけ。NGだったときは最後の行を「また いたこに かえろう」にする。",
+  blocks:[
+   {label:"Style欄・K-POP版（ペルソナ：Rさん）", text:`bright K-pop dance pop, retro disco groove, sung in Japanese, 120 BPM, funky bass line, sparkling synths, clean rhythm guitar, punchy tight drums, handclaps, airy layered harmonies, young female solo vocal, sweet and clear, stylish and grown-up, fresh and feel-good, happy travel memories, sunny morning, catchy hook, addictive post-chorus, instrumental intro about 10 seconds before vocals, light playful bridge, big final chorus, full song about 3 minutes, crisp clean mix, clear high end`},
+   {label:"Exclude Styles・K-POP版", text:`saxophone, chinese, erhu, guzheng, pipa, dizi, gong, oriental, shamisen, korean lyrics, english lyrics, slow ballad, sad, dark, aggressive, trap, heavy metal, distorted guitar, rap, EDM drop, muffled, lo-fi, male vocal, childish voice, anime voice, long outro`},
+   {label:"歌詞欄（Suno用・ひらがな）", text:`[Intro: sparkling synth hook, about 10 seconds, no vocals]
+
+[Verse 1]
+まどから あさひ こぼれて
+ゆげの むこう あさごはん
+ひとくち たべて おもいだす
+ゆうべからの こと ぜんぶ
+
+[Pre-Chorus: building up]
+あめの なかで たどりついた
+おこうの かおりに ほっとした
+
+[Chorus]
+また いたこに かえろう
+いい ゆと いい ごはんと
+まどの むこう ひかる きたうら
+ただ それだけで しあわせ
+さよならって いうより
+ただいまって いいたいな
+
+[Post-Chorus: catchy hook]
+ただいま ただいま
+また いたこに かえろう
+
+[Verse 2]
+ゆぶねに かたまで つかったら
+つかれが ぜんぶ ほどけてく
+カニを ほおばって かんぱい
+わらいが とまらない よる
+
+[Pre-Chorus: building up]
+ふかふかの おふとんで
+ゆめも みないで ねむったよ
+
+[Chorus]
+また いたこに かえろう
+いい ゆと いい ごはんと
+のんびり すぎてく じかんが
+いちばんの ごちそうだね
+さよならって いうには
+まだまだ すこし たりないな
+
+[Instrumental Dance Break: 4 bars]
+
+[Bridge: light and playful]
+きのうの あめが うそみたい
+あおい そらと あおい みず
+とりたち パンで おおさわぎ
+きて よかったって わらったよ
+
+[Final Chorus: big, layered harmonies, handclaps]
+また いたこに かえろう
+こんどは きみも いっしょに
+まどの むこう ひかる きたうら
+ならんで ゆっくり ながめよう
+さよならじゃ なくってね
+ただいまって いいに くるよ
+
+[Post-Chorus: catchy hook]
+ただいま ただいま
+かめのい ホテルに ただいま
+[End]`},
+   {label:"歌詞（テロップ用・漢字）", text:`窓から朝日 こぼれて
+湯気の向こう 朝ごはん
+ひとくち食べて 思い出す
+ゆうべからのこと ぜんぶ
+
+雨の中で たどり着いた
+お香の香りに ほっとした
+
+また潮来に帰ろう
+いい湯と いいごはんと
+窓の向こう 光る北浦
+ただそれだけで しあわせ
+さよならって 言うより
+ただいまって 言いたいな
+
+ただいま ただいま
+また潮来に帰ろう
+
+湯船に肩まで つかったら
+疲れがぜんぶ ほどけてく
+カニをほおばって 乾杯
+笑いが止まらない 夜
+
+ふかふかの お布団で
+夢も見ないで 眠ったよ
+
+また潮来に帰ろう
+いい湯と いいごはんと
+のんびり過ぎてく 時間が
+いちばんの ごちそうだね
+さよならって 言うには
+まだまだ少し 足りないな
+
+昨日の雨が うそみたい
+青い空と 青い水
+鳥たちパンで 大さわぎ
+来てよかったって 笑ったよ
+
+また潮来に帰ろう
+今度はきみも いっしょに
+窓の向こう 光る北浦
+並んでゆっくり 眺めよう
+さよならじゃ なくってね
+ただいまって 言いに来るよ
+
+ただいま ただいま
+亀の井ホテルに ただいま`},
+   {label:"Style欄・サックス版（聞きくらべ用）", text:`upbeat Japanese city pop, funky and groovy, 118 BPM, bright saxophone riff as main hook, energetic alto sax solo, slap bass, clean electric guitar cutting, electric piano, tight drums, handclaps, warm brass section, young female vocal, sweet and clear, warm smile in the voice, grown-up and stylish, nostalgic and joyful, happy travel memories, sunny morning by the lake, catchy sing-along chorus, instrumental sax intro about 10 seconds before vocals, light playful bridge, big final chorus, full song about 3 minutes, crisp clean mix, clear high end`},
+   {label:"Exclude Styles・サックス版", text:`chinese, erhu, guzheng, pipa, dizi, gong, oriental, shamisen, slow ballad, sad, dark, heavy metal, distorted guitar, rap, EDM drop, muffled, lo-fi, male vocal, childish voice, anime voice, idol pop, long outro`},
+   {label:"映像の並び（おすすめ）", text:`イントロ：朝ごはんの湯気、いただきますの手元（曲名テロップ）
+Verse 1：朝ごはん → 雨の延方駅・送迎バス
+Chorus：お部屋と窓からの北浦
+Verse 2：温泉 → カニ → 乾杯 → お布団
+間奏：料理やお酒の寄りをテンポよく
+Bridge：青空の北浦 → パンに群がる鳥たち
+Final Chorus：いちばんきれいな北浦の引き
+最後：朝ごはんに戻って「ごちそうさまでした」`}
   ]}
 ];
 
