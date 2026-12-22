@@ -60,7 +60,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
 <aside id="side"></aside>
 <div class="wrap">
 <header>
-  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 2.2</span></h1>
+  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 2.3</span></h1>
   <p>オリジナル曲とBGMのSunoプロンプト集｜行ってよかった！を集めてます</p>
 </header>
 <main id="main"></main>
@@ -712,6 +712,7 @@ const SUFFIX = "travel vlog background music, underscore, instrumental only, no 
 const EX_BASE = "vocals, pop song, karaoke, chorus, lead synth, muffled, vinyl crackle, chinese, erhu, guzheng, pipa, gong, oriental, shamisen";
 const EX_JP   = "vocals, pop song, karaoke, chorus, lead synth, muffled, chinese, Chinese New Year, Lunar New Year, guzheng, erhu, pipa, dizi, yangqin, gong, oriental, heavy vibrato, shamisen";
 const EX_NOWA = EX_JP + ", koto, sanshin, banjo, traditional Japanese, pentatonic"; /* 三味線・中国っぽさを徹底的に避ける */
+const EX_WA = EX_JP + ", sanshin, banjo, acoustic guitar, harmonica, blues, country, americana, bluegrass"; /* 和にしたい曲専用（中国っぽさ・アメリカンの両方を避ける） */
 const EX_DARK = "vocals, pop song, karaoke, chorus, lead synth, chinese, erhu, guzheng, pipa, gong, oriental, shamisen, jump scare screams";
 
 const ST_POP = {
@@ -729,6 +730,12 @@ const ST_SUNNY = {
   "1分":"[Intro: light and bright, few instruments]\n[Main Section: easygoing groove]\n[Gentle Swell: brighter and fuller]\n[Outro: gentle fade]\n[End]",
   "2分":"[Intro: light and bright, few instruments]\n[Main Section: easygoing groove]\n[Gentle Swell: brighter and fuller]\n[Light Section: fewer instruments, stay warm and bright]\n[Main Section: groove returns]\n[Outro: gentle fade]\n[End]",
   "3分":"[Intro: light and bright, few instruments]\n[Main Section: easygoing groove]\n[Gentle Swell: brighter and fuller]\n[Light Section: fewer instruments, stay warm and bright]\n[Main Section: a new instrument takes the motif]\n[Gentle Swell: the fullest moment]\n[Outro: gentle fade]\n[End]"
+};
+/* 和の曲用（途中で別の楽器を足させない） */
+const ST_WA = {
+  "1分":"[Intro: few instruments]\n[Main Theme: gentle and bright]\n[Outro: soft fade]\n[End]",
+  "2分":"[Intro: few instruments]\n[Main Theme: gentle and bright]\n[Light Section: fewer instruments, stay warm]\n[Main Theme: slightly fuller]\n[Outro: soft fade]\n[End]",
+  "3分":"[Intro: few instruments]\n[Main Theme: gentle and bright]\n[Light Section: fewer instruments, stay warm]\n[Main Theme: slightly fuller]\n[Light Section: calm and spacious]\n[Main Theme: the fullest moment]\n[Outro: soft fade]\n[End]"
 };
 /* 語り用（字幕のじゃまをしない、おだやかな明るさ） */
 const ST_TALK = {
@@ -750,7 +757,7 @@ const COMMON = {
     "本編BGMはポップでクリア・透明感のある音。こもった音は避ける",
     "和風は日本にしかない楽器で固める：和太鼓・大太鼓・締太鼓・篠笛・鉦（チャンチキ）・笙・龍笛・尺八・神楽鈴",
     "三味線は中国っぽく聞こえるので使わない。祭りは大太鼓の「ズンズン」とした低音を主役にする",
-    "三味線をExcludeに入れても出てくるときは、Style欄の「Japanese」や篠笛を外して、ピアノ・マリンバなどの洋楽器だけにする",
+    "「Japanese」と和楽器を全部外すと、中国っぽさと一緒に和も消えて洋風になる。和にしたい曲は、うまくいった組み合わせ（琴sokyoku＋尺八＋笙／和太鼓＋篠笛）を使い、マリンバやギターは混ぜない",
     "琴を使うときは「Japanese koto in sokyoku style, hirajoshi scale, no pitch bending」と指定（うねらせない）",
     "「New Year」は中国の旧正月に引っ張られるので、Excludeに Chinese New Year / Lunar New Year を入れる",
     "同じカテゴリ内でも、楽器・テンポ・場面を変えて似た曲調にしない",
@@ -937,8 +944,9 @@ const CATEGORIES = [
 /* ================= 宿・ごはん ================= */
 {id:"asagohan", group:"宿・ごはん", name:"🍳 朝ごはん", summary:"朝食シーン（ふんわり・さわやか）。", exclude:EX_NOWA, st:ST_POP, tracks:[
  {code:"A", title:"旅館の朝", status:"未試聴", scene:"旅館の和朝食",
-  core:"bright major key, warm acoustic piano, gentle marimba, soft clarinet, light glockenspiel, soft round bass, light shaker, morning sun through the window, happy breakfast table, 88 bpm, fresh and cozy", st:ST_SUNNY,
-  tip:"三味線っぽい音が出たので、「Japanese」と篠笛を外して洋楽器だけにしています。和の感じは映像におまかせ"},
+  core:"modern Japanese acoustic, peaceful ryokan breakfast, breathy shakuhachi melody fragments, warm acoustic piano, soft sho chords, light kagura suzu bells, gentle wooden percussion, fresh morning sunlight, bright and calm, 84 bpm",
+  st:ST_WA, exclude:EX_WA,
+  tip:"尺八とピアノの組み合わせ。もっと和にしたいときは「warm acoustic piano」を外す"},
  {code:"B", title:"洋風ブレックファスト", status:"未試聴", scene:"パン・カフェモーニング",
   core:"bossa nova nylon guitar, light flute, soft percussion, sunny breakfast table, 100 bpm, bright and gentle"},
  {code:"C", title:"ホテルビュッフェ", status:"未試聴", scene:"朝食バイキング・選ぶの楽しい",
@@ -948,10 +956,13 @@ const CATEGORIES = [
 ]},
 {id:"yorugohan", group:"宿・ごはん", name:"🍶 夜ご飯", summary:"夕食・地酒・居酒屋。", exclude:EX_NOWA, st:ST_SUNNY, tracks:[
  {code:"A", title:"旅館の会席", status:"未試聴", scene:"部屋食・会席料理",
-  core:"bright major key, elegant acoustic piano, warm cello, soft vibraphone, light harp touches, delicate brushed percussion, soft round bass, happy anticipation of a beautiful multi-course dinner, 80 bpm, refined and cheerful",
-  tip:"三味線・中国っぽさを避けるため、「Japanese」と和楽器を外して洋楽器だけにしています。和の感じは映像におまかせ"},
+  core:"traditional Japanese hogaku, elegant kaiseki dinner at a ryokan, Japanese koto in sokyoku style, hirajoshi scale, graceful flowing plucking, no pitch bending, breathy shakuhachi, soft sho chords, light wooden percussion, bright and gracious, warm hospitality, 78 bpm",
+  st:ST_WA, exclude:EX_WA,
+  tip:"とても良かった神々しい（琴＋尺八＋笙）と同じ楽器の組み合わせ。鈴を外して、食事向けにあたたかくしています"},
  {code:"B", title:"居酒屋・地酒", status:"未試聴", scene:"居酒屋・地酒で乾杯",
-  core:"bright major key, feel-good acoustic guitar shuffle, bouncy upright bass, light hand percussion, soft harmonica accents, friendly pub evening, cheers with local sake, 98 bpm, warm and merry"},
+  core:"Japanese izakaya night, light matsuri bayashi groove, relaxed shime-daiko rhythm, soft deep odaiko pulse, playful shinobue phrases, wooden clappers, chanchiki accents, friendly hand claps, merry local sake toast, 100 bpm, warm and cheerful, not too loud",
+  st:ST_WA, exclude:EX_WA,
+  tip:"完璧だった祭りAと同じ楽器の組み合わせ。にぎやかすぎるときは「chanchiki accents, friendly hand claps」を外す"},
  {code:"C", title:"洋食ディナー", status:"未試聴", scene:"レストラン・ホテルディナー",
   core:"bright major key, light swinging jazz piano, warm tenor saxophone accents, soft brushes, walking upright bass, happy dinner date, 88 bpm, elegant and smiling"},
  {code:"D", title:"囲炉裏とお鍋", status:"未試聴", scene:"囲炉裏・鍋・山の宿の夕食",
@@ -1102,6 +1113,7 @@ CATEGORIES.forEach(c=>{
     const ok = /完璧|良い/.test(t.status);
     html += `<div class="card" id="${c.id}-${t.code}"><h3>${esc(short(c))}${t.code}：${esc(t.title)}</h3>
     <span class="tag">${esc(t.scene)}</span><span class="tag status ${ok?"ok":""}">${esc(t.status)}</span>
+    ${t.exclude?`<div class="label">Exclude Styles（この曲専用。カテゴリ共通のかわりにこっちを使う）</div>${codeBox(t.exclude)}`:""}
     <div class="lenTabs">${COMMON.lengths.map((l,i)=>`<button class="${i===1?"on":""}" data-i="${i}">${l.len}</button>`).join("")}</div>
     ${COMMON.lengths.map((l,i)=>`<div class="lenBody ${i===1?"on":""}">
       <div class="label">Style欄（${l.len}）</div>${codeBox(styleOf(t)+", "+l.add)}
