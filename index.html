@@ -60,7 +60,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
 <aside id="side"></aside>
 <div class="wrap">
 <header>
-  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 1.7</span></h1>
+  <h1>🎵 えなみんの音楽室♬ <span class="ver">ver. 1.8</span></h1>
   <p>オリジナル曲とBGMのSunoプロンプト集｜行ってよかった！を集めてます</p>
 </header>
 <main id="main"></main>
@@ -71,7 +71,7 @@ footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
 /* =========================================================
    ★ 新しいジャンルを足すときは、CATEGORIES に追加するだけ！
    track に core を書くと、旅BGM化ワード（SUFFIX）が自動で後ろに付く。
-   style を書いた場合はそのまま使う。
+   style を書いた場合はそのまま使う。track に st を書くと、その曲だけ構成タグを変えられる。
    ========================================================= */
 const UPDATED = "2026-12-22";
 /* =========================================================
@@ -761,7 +761,12 @@ const CATEGORIES = [
  {code:"B", title:"カフェ時間", status:"未試聴", scene:"カフェ・甘味処でひと息",
   core:"soft jazz piano trio, brushed drums, warm upright bass, cozy cafe afternoon, 84 bpm, gentle and mellow, clean recording"},
  {code:"C", title:"木もれ日", status:"未試聴", scene:"森の小道・公園・緑の多い場所",
-  core:"ambient felt piano, soft string pad, gentle marimba, sunlight through leaves, airy and peaceful, 70 bpm, spacious"},
+  core:"mellow Rhodes electric piano, gentle marimba, warm round bass, soft brushed drums, light shaker, laid-back swaying groove, sunlight through leaves, relaxed and comfortable, 76 bpm, warm and airy",
+  st:{
+   "1分":"[Intro: soft Rhodes and marimba]\n[Main Section: laid-back groove]\n[Gentle Swell: warmer and fuller]\n[Outro: gentle fade]\n[End]",
+   "2分":"[Intro: soft Rhodes and marimba]\n[Main Section: laid-back groove]\n[Gentle Swell: warmer and fuller]\n[Light Section: drums rest, bass and Rhodes continue]\n[Main Section: groove returns]\n[Outro: gentle fade]\n[End]",
+   "3分":"[Intro: soft Rhodes and marimba]\n[Main Section: laid-back groove]\n[Gentle Swell: warmer and fuller]\n[Light Section: drums rest, bass and Rhodes continue]\n[Main Section: marimba takes the motif]\n[Gentle Swell: the fullest moment]\n[Outro: gentle fade]\n[End]"
+  }},
  {code:"D", title:"湖畔ぼんやり", status:"未試聴", scene:"湖・池のほとり・水辺のベンチ",
   core:"solo harp, soft wooden flute, warm cello, gentle lakeside breeze, 66 bpm, dreamy and slow, light rises and falls"},
  {code:"E", title:"駅で待ちぼうけ", status:"未試聴", scene:"無人駅・ホームで電車を待つ",
@@ -1082,7 +1087,7 @@ CATEGORIES.forEach(c=>{
     <div class="lenTabs">${COMMON.lengths.map((l,i)=>`<button class="${i===1?"on":""}" data-i="${i}">${l.len}</button>`).join("")}</div>
     ${COMMON.lengths.map((l,i)=>`<div class="lenBody ${i===1?"on":""}">
       <div class="label">Style欄（${l.len}）</div>${codeBox(styleOf(t)+", "+l.add)}
-      <div class="label">歌詞欄（Instrumentalオン・${l.len}）</div>${codeBox(c.st[l.len])}</div>`).join("")}
+      <div class="label">歌詞欄（Instrumentalオン・${l.len}）</div>${codeBox((t.st||c.st)[l.len])}</div>`).join("")}
     ${t.tip?`<div class="note">💡 ${esc(t.tip)}</div>`:""}</div>`;
   });
   html += `</section>`;
